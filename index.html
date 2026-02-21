@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Belly fat is the real metabolic danger — not occasional blood sugar spikes. Learn what truly drives diabetes, heart disease, and insulin resistance.">
+    <title>The Real Metabolic Truth — Belly Fat vs Sugar Spikes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #111118;
+            --bg-card: rgba(255,255,255,0.03);
+            --bg-card-hover: rgba(255,255,255,0.06);
+            --bg-glass: rgba(255,255,255,0.04);
+            --border-subtle: rgba(255,255,255,0.06);
+            --border-glow: rgba(255,255,255,0.1);
+            --text-primary: #f0f0f5;
+            --text-secondary: rgba(240,240,245,0.65);
+            --text-muted: rgba(240,240,245,0.4);
+            --accent-red: #ff4d4f;
+            --accent-red-glow: rgba(255,77,79,0.15);
+            --accent-amber: #f5a623;
+            --accent-amber-glow: rgba(245,166,35,0.15);
+            --accent-green: #52c41a;
+            --accent-green-glow: rgba(82,196,26,0.15);
+            --accent-blue: #1890ff;
+            --accent-blue-glow: rgba(24,144,255,0.12);
+            --accent-violet: #b37feb;
+            --accent-violet-glow: rgba(179,127,235,0.12);
+            --gradient-hero: linear-gradient(135deg, #ff4d4f 0%, #f5a623 50%, #52c41a 100%);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --radius-lg: 24px;
+            --shadow-card: 0 4px 40px rgba(0,0,0,0.4);
+            --shadow-glow: 0 0 60px rgba(255,77,79,0.08);
+            --transition: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        html { scroll-behavior: smooth; font-size: 16px; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ========== NAVIGATION ========== */
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            padding: 0 2rem;
+            background: rgba(10,10,15,0.8);
+            backdrop-filter: blur(20px) saturate(1.2);
+            border-bottom: 1px solid var(--border-subtle);
+            transition: var(--transition);
+        }
+        nav.scrolled {
+            background: rgba(10,10,15,0.95);
+            box-shadow: 0 2px 40px rgba(0,0,0,0.5);
+        }
+        .nav-inner {
+            max-width: 1200px; margin: 0 auto;
+            display: flex; align-items: center; justify-content: space-between;
+            height: 72px;
+        }
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-weight: 800; font-size: 1.3rem;
+            background: var(--gradient-hero);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links a {
+            color: var(--text-secondary); text-decoration: none;
+            font-size: 0.85rem; font-weight: 500; letter-spacing: 0.03em;
+            text-transform: uppercase; transition: var(--transition);
+            position: relative;
+        }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: -4px; left: 0;
+            width: 0; height: 2px; border-radius: 1px;
+            background: var(--gradient-hero); transition: var(--transition);
+        }
+        .nav-links a:hover { color: var(--text-primary); }
+        .nav-links a:hover::after { width: 100%; }
+
+        .hamburger {
+            display: none; background: none; border: none; cursor: pointer;
+            flex-direction: column; gap: 5px; padding: 8px;
+        }
+        .hamburger span {
+            width: 24px; height: 2px; background: var(--text-primary);
+            border-radius: 2px; transition: var(--transition);
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            min-height: 100vh; display: flex; align-items: center; justify-content: center;
+            position: relative; overflow: hidden;
+            padding: 120px 2rem 80px;
+        }
+        .hero::before {
+            content: ''; position: absolute; inset: 0;
+            background: radial-gradient(ellipse at 30% 50%, rgba(255,77,79,0.08) 0%, transparent 60%),
+                        radial-gradient(ellipse at 70% 30%, rgba(245,166,35,0.06) 0%, transparent 50%),
+                        radial-gradient(ellipse at 50% 80%, rgba(82,196,26,0.04) 0%, transparent 50%);
+        }
+        .hero::after {
+            content: ''; position: absolute; inset: 0;
+            background: url('hero.png') center/cover no-repeat;
+            opacity: 0.12; filter: blur(1px);
+        }
+        .hero-content {
+            position: relative; z-index: 2; text-align: center;
+            max-width: 900px;
+        }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: var(--accent-red-glow);
+            border: 1px solid rgba(255,77,79,0.2);
+            border-radius: 100px; padding: 8px 20px;
+            font-size: 0.8rem; font-weight: 600;
+            color: var(--accent-red); letter-spacing: 0.08em;
+            text-transform: uppercase; margin-bottom: 2rem;
+        }
+        .hero-badge .dot {
+            width: 8px; height: 8px; border-radius: 50%;
+            background: var(--accent-red);
+            animation: pulse-dot 2s infinite;
+        }
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.7); }
+        }
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.8rem, 6vw, 5.5rem);
+            font-weight: 900; line-height: 1.08;
+            letter-spacing: -0.03em;
+            margin-bottom: 1.5rem;
+        }
+        .hero h1 .gradient-text {
+            background: var(--gradient-hero);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-sub {
+            font-size: clamp(1.05rem, 2vw, 1.3rem);
+            color: var(--text-secondary);
+            max-width: 650px; margin: 0 auto 2.5rem;
+            font-weight: 300; line-height: 1.7;
+        }
+        .hero-stats {
+            display: flex; gap: 3rem; justify-content: center;
+            flex-wrap: wrap; margin-top: 3rem;
+        }
+        .hero-stat {
+            text-align: center;
+        }
+        .hero-stat .number {
+            font-size: 2.5rem; font-weight: 800;
+            background: var(--gradient-hero);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text; letter-spacing: -0.03em;
+        }
+        .hero-stat .label {
+            font-size: 0.78rem; color: var(--text-muted);
+            text-transform: uppercase; letter-spacing: 0.1em;
+            margin-top: 4px;
+        }
+        .scroll-cue {
+            position: absolute; bottom: 40px; left: 50%;
+            transform: translateX(-50%); z-index: 2;
+            display: flex; flex-direction: column; align-items: center;
+            gap: 8px; color: var(--text-muted); font-size: 0.7rem;
+            letter-spacing: 0.15em; text-transform: uppercase;
+            animation: float 3s ease-in-out infinite;
+        }
+        .scroll-cue .arrow {
+            width: 24px; height: 24px; border-right: 2px solid var(--text-muted);
+            border-bottom: 2px solid var(--text-muted);
+            transform: rotate(45deg); margin-top: -8px;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        /* ========== SECTION COMMONS ========== */
+        section {
+            padding: 120px 2rem;
+            position: relative;
+        }
+        .container { max-width: 1100px; margin: 0 auto; }
+        .section-label {
+            display: inline-flex; align-items: center; gap: 10px;
+            font-size: 0.75rem; font-weight: 600;
+            text-transform: uppercase; letter-spacing: 0.15em;
+            margin-bottom: 1.2rem;
+        }
+        .section-label .line {
+            width: 32px; height: 2px; border-radius: 1px;
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3.2rem);
+            font-weight: 800; line-height: 1.15;
+            letter-spacing: -0.02em;
+            margin-bottom: 1.2rem;
+        }
+        .section-desc {
+            font-size: 1.1rem; color: var(--text-secondary);
+            max-width: 600px; line-height: 1.7; font-weight: 300;
+            margin-bottom: 3rem;
+        }
+
+        /* ========== THE TRUTH SECTION ========== */
+        #truth {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        #truth .section-label { color: var(--accent-red); }
+        #truth .section-label .line { background: var(--accent-red); }
+
+        .truth-statement {
+            max-width: 800px; margin: 0 auto 4rem;
+            text-align: center;
+        }
+        .truth-statement blockquote {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.5rem, 3vw, 2.2rem);
+            font-weight: 700; line-height: 1.4;
+            font-style: italic;
+            color: var(--text-primary);
+            position: relative;
+            padding: 2rem 0;
+        }
+        .truth-statement blockquote::before {
+            content: '"'; position: absolute; top: -20px; left: -10px;
+            font-size: 6rem; color: var(--accent-red); opacity: 0.2;
+            font-family: 'Playfair Display', serif; line-height: 1;
+        }
+
+        /* ========== PRIORITY CARDS ========== */
+        .priority-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+        .priority-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem 2rem;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        .priority-card:hover {
+            background: var(--bg-card-hover);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-card);
+        }
+        .priority-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0;
+            height: 3px; border-radius: 3px 3px 0 0;
+        }
+        .priority-card.danger::before { background: var(--accent-red); }
+        .priority-card.warning::before { background: var(--accent-amber); }
+        .priority-card.info::before { background: var(--accent-green); }
+
+        .priority-number {
+            width: 48px; height: 48px; border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem; font-weight: 800;
+            margin-bottom: 1.5rem;
+        }
+        .priority-card.danger .priority-number {
+            background: var(--accent-red-glow); color: var(--accent-red);
+        }
+        .priority-card.warning .priority-number {
+            background: var(--accent-amber-glow); color: var(--accent-amber);
+        }
+        .priority-card.info .priority-number {
+            background: var(--accent-green-glow); color: var(--accent-green);
+        }
+        .priority-card h3 {
+            font-size: 1.2rem; font-weight: 700;
+            margin-bottom: 1rem; line-height: 1.3;
+        }
+        .priority-card p {
+            color: var(--text-secondary); font-size: 0.92rem;
+            line-height: 1.7;
+        }
+        .priority-card ul {
+            list-style: none; margin-top: 1rem;
+        }
+        .priority-card ul li {
+            padding: 6px 0; font-size: 0.9rem;
+            color: var(--text-secondary);
+            display: flex; align-items: flex-start; gap: 8px;
+        }
+        .priority-card ul li::before {
+            content: '→'; font-weight: 600; flex-shrink: 0;
+            margin-top: 1px;
+        }
+        .priority-card.danger ul li::before { color: var(--accent-red); }
+        .priority-card.warning ul li::before { color: var(--accent-amber); }
+        .priority-card.info ul li::before { color: var(--accent-green); }
+
+        /* ========== VERSUS SECTION ========== */
+        #versus { overflow: hidden; }
+        #versus .section-label { color: var(--accent-amber); }
+        #versus .section-label .line { background: var(--accent-amber); }
+
+        .versus-layout {
+            display: grid;
+            grid-template-columns: 1fr 80px 1fr;
+            gap: 0; align-items: stretch;
+            margin-top: 3rem;
+        }
+        .versus-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem 2rem;
+            position: relative;
+        }
+        .versus-box.bad {
+            border-color: rgba(255,77,79,0.15);
+        }
+        .versus-box.good {
+            border-color: rgba(82,196,26,0.15);
+        }
+        .versus-divider {
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem; font-weight: 700;
+            color: var(--text-muted); z-index: 2;
+        }
+        .versus-box h3 {
+            font-size: 1.1rem; font-weight: 700;
+            margin-bottom: 1.2rem;
+        }
+        .versus-box.bad h3 { color: var(--accent-red); }
+        .versus-box.good h3 { color: var(--accent-green); }
+        .versus-box ul {
+            list-style: none;
+        }
+        .versus-box ul li {
+            padding: 10px 0; font-size: 0.92rem;
+            color: var(--text-secondary);
+            border-bottom: 1px solid var(--border-subtle);
+            display: flex; align-items: flex-start; gap: 10px;
+        }
+        .versus-box ul li:last-child { border-bottom: none; }
+        .versus-box.bad ul li::before {
+            content: '✕'; color: var(--accent-red); font-weight: 700;
+            flex-shrink: 0; margin-top: 1px;
+        }
+        .versus-box.good ul li::before {
+            content: '✓'; color: var(--accent-green); font-weight: 700;
+            flex-shrink: 0; margin-top: 1px;
+        }
+
+        /* ========== INFLUENCER SECTION ========== */
+        #influencer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        #influencer .section-label { color: var(--accent-violet); }
+        #influencer .section-label .line { background: var(--accent-violet); }
+
+        .influencer-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem; align-items: start;
+        }
+        .influencer-image {
+            border-radius: var(--radius-lg);
+            overflow: hidden; position: relative;
+            aspect-ratio: 4/3;
+        }
+        .influencer-image img {
+            width: 100%; height: 100%; object-fit: cover;
+            filter: brightness(0.8) contrast(1.1);
+        }
+        .influencer-image .overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(180deg, transparent 40%, rgba(10,10,15,0.9) 100%);
+        }
+        .influencer-image .badge-overlay {
+            position: absolute; bottom: 20px; left: 20px;
+            background: rgba(255,77,79,0.9);
+            color: white; font-size: 0.75rem; font-weight: 700;
+            padding: 6px 14px; border-radius: 6px;
+            text-transform: uppercase; letter-spacing: 0.08em;
+        }
+        .reason-list {
+            display: flex; flex-direction: column; gap: 1.2rem;
+        }
+        .reason-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            transition: var(--transition);
+            cursor: default;
+        }
+        .reason-item:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--border-glow);
+        }
+        .reason-item .num {
+            font-size: 0.7rem; font-weight: 700;
+            color: var(--accent-violet);
+            text-transform: uppercase; letter-spacing: 0.12em;
+            margin-bottom: 6px;
+        }
+        .reason-item h4 {
+            font-size: 1rem; font-weight: 600;
+            margin-bottom: 6px;
+        }
+        .reason-item p {
+            font-size: 0.88rem; color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* ========== CONTEXT SECTION ========== */
+        #context { overflow: hidden; }
+        #context .section-label { color: var(--accent-blue); }
+        #context .section-label .line { background: var(--accent-blue); }
+
+        .context-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        .context-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            transition: var(--transition);
+        }
+        .context-card:hover {
+            background: var(--bg-card-hover);
+            transform: translateY(-2px);
+        }
+        .context-card .icon {
+            width: 44px; height: 44px; border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.3rem; margin-bottom: 1rem;
+        }
+        .context-card:nth-child(1) .icon { background: var(--accent-red-glow); }
+        .context-card:nth-child(2) .icon { background: var(--accent-amber-glow); }
+        .context-card:nth-child(3) .icon { background: var(--accent-green-glow); }
+        .context-card:nth-child(4) .icon { background: var(--accent-blue-glow); }
+        .context-card h4 {
+            font-size: 1.05rem; font-weight: 600; margin-bottom: 8px;
+        }
+        .context-card p {
+            font-size: 0.88rem; color: var(--text-secondary); line-height: 1.6;
+        }
+
+        /* ========== ACTION SECTION ========== */
+        #action {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        #action .section-label { color: var(--accent-green); }
+        #action .section-label .line { background: var(--accent-green); }
+
+        .action-steps {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0; margin-top: 3rem;
+        }
+        .action-step {
+            display: grid;
+            grid-template-columns: 80px 1fr;
+            gap: 0; position: relative;
+        }
+        .action-step .step-line {
+            display: flex; flex-direction: column; align-items: center;
+        }
+        .action-step .step-num {
+            width: 48px; height: 48px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 800; font-size: 1rem;
+            background: var(--accent-green-glow);
+            color: var(--accent-green);
+            border: 2px solid rgba(82,196,26,0.3);
+            z-index: 2;
+        }
+        .action-step .connector {
+            width: 2px; flex: 1;
+            background: linear-gradient(to bottom, rgba(82,196,26,0.3), rgba(82,196,26,0.05));
+        }
+        .action-step:last-child .connector { display: none; }
+        .action-step .step-content {
+            padding: 0 0 3rem 1.5rem;
+        }
+        .action-step h4 {
+            font-size: 1.15rem; font-weight: 700;
+            margin-bottom: 8px; margin-top: 10px;
+        }
+        .action-step p {
+            font-size: 0.92rem; color: var(--text-secondary);
+            line-height: 1.7; max-width: 550px;
+        }
+        .action-step .metric {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-sm);
+            padding: 6px 14px; margin-top: 10px;
+            font-size: 0.82rem; color: var(--accent-green);
+            font-weight: 600;
+        }
+
+        /* ========== BOTTOM LINE SECTION ========== */
+        #bottomline {
+            text-align: center; position: relative; overflow: hidden;
+        }
+        #bottomline::before {
+            content: ''; position: absolute; inset: 0;
+            background: radial-gradient(ellipse at 50% 50%, rgba(82,196,26,0.06) 0%, transparent 60%);
+        }
+        .bottomline-content {
+            position: relative; z-index: 2;
+            max-width: 750px; margin: 0 auto;
+        }
+        #bottomline .section-label { color: var(--accent-green); justify-content: center; }
+        #bottomline .section-label .line { background: var(--accent-green); }
+        .final-statement {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+            font-weight: 800; line-height: 1.25;
+            letter-spacing: -0.02em;
+            margin-bottom: 2rem;
+        }
+        .final-statement .highlight {
+            background: linear-gradient(135deg, var(--accent-green), var(--accent-blue));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .final-cards {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 1rem; margin-top: 3rem;
+        }
+        .final-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            text-align: center;
+        }
+        .final-card .emoji { font-size: 1.8rem; margin-bottom: 8px; }
+        .final-card p {
+            font-size: 0.88rem; color: var(--text-secondary); line-height: 1.5;
+        }
+        .final-card strong { color: var(--text-primary); }
+
+        /* ========== REFRAME SECTION ========== */
+        #reframe {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        #reframe .section-label { color: var(--accent-amber); }
+        #reframe .section-label .line { background: var(--accent-amber); }
+
+        .reframe-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem; margin-top: 2rem;
+        }
+        .reframe-col { }
+        .reframe-col h3 {
+            font-size: 0.8rem; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 0.12em; margin-bottom: 1rem; padding-bottom: 0.8rem;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        .reframe-col.stop h3 { color: var(--accent-red); }
+        .reframe-col.start h3 { color: var(--accent-green); }
+
+        .reframe-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-sm);
+            padding: 1rem 1.2rem; margin-bottom: 0.8rem;
+            font-size: 0.92rem; color: var(--text-secondary);
+            display: flex; align-items: center; gap: 10px;
+            transition: var(--transition);
+        }
+        .reframe-item:hover {
+            background: var(--bg-card-hover);
+        }
+        .reframe-col.stop .reframe-item::before {
+            content: '✕'; color: var(--accent-red); font-weight: 700; flex-shrink: 0;
+        }
+        .reframe-col.start .reframe-item::before {
+            content: '✓'; color: var(--accent-green); font-weight: 700; flex-shrink: 0;
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            padding: 60px 2rem 40px;
+            text-align: center;
+            border-top: 1px solid var(--border-subtle);
+        }
+        footer .footer-text {
+            font-size: 0.82rem; color: var(--text-muted);
+            max-width: 500px; margin: 0 auto;
+            line-height: 1.7;
+        }
+        footer .footer-text strong {
+            color: var(--text-secondary);
+        }
+        footer .disclaimer {
+            margin-top: 1.5rem; font-size: 0.72rem;
+            color: var(--text-muted); opacity: 0.6;
+        }
+
+        /* ========== ANIMATIONS ========== */
+        .reveal {
+            opacity: 0; transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .reveal.visible {
+            opacity: 1; transform: translateY(0);
+        }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+
+        /* ========== INTERACTIVE COMPARISON ========== */
+        .comparison-bar {
+            margin: 3rem 0 2rem;
+        }
+        .bar-row {
+            display: flex; align-items: center; gap: 1rem;
+            margin-bottom: 1.2rem;
+        }
+        .bar-label {
+            width: 160px; flex-shrink: 0;
+            font-size: 0.85rem; font-weight: 500;
+            text-align: right; color: var(--text-secondary);
+        }
+        .bar-track {
+            flex: 1; height: 32px;
+            background: var(--bg-card);
+            border-radius: 8px; overflow: hidden;
+            border: 1px solid var(--border-subtle);
+            position: relative;
+        }
+        .bar-fill {
+            height: 100%; border-radius: 8px;
+            transition: width 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            width: 0;
+            display: flex; align-items: center; justify-content: flex-end;
+            padding-right: 12px;
+            font-size: 0.75rem; font-weight: 700; color: white;
+        }
+        .bar-fill.high { background: linear-gradient(90deg, var(--accent-red), #ff7875); }
+        .bar-fill.medium { background: linear-gradient(90deg, var(--accent-amber), #ffc53d); }
+        .bar-fill.low { background: linear-gradient(90deg, var(--accent-green), #73d13d); }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 900px) {
+            .priority-grid { grid-template-columns: 1fr; }
+            .versus-layout { grid-template-columns: 1fr; gap: 1rem; }
+            .versus-divider {
+                padding: 1rem 0;
+                font-size: 1.2rem;
+            }
+            .influencer-layout { grid-template-columns: 1fr; }
+            .context-grid { grid-template-columns: 1fr; }
+            .final-cards { grid-template-columns: 1fr; }
+            .reframe-grid { grid-template-columns: 1fr; }
+            .bar-row { flex-direction: column; align-items: flex-start; gap: 4px; }
+            .bar-label { width: auto; text-align: left; }
+        }
+        @media (max-width: 700px) {
+            section { padding: 80px 1.2rem; }
+            .nav-links { display: none; }
+            .nav-links.open {
+                display: flex; flex-direction: column;
+                position: absolute; top: 72px; left: 0; right: 0;
+                background: rgba(10,10,15,0.98);
+                padding: 1.5rem 2rem; gap: 1.2rem;
+                border-bottom: 1px solid var(--border-subtle);
+            }
+            .hamburger { display: flex; }
+            .hero-stats { gap: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav id="navbar">
+    <div class="nav-inner">
+        <div class="nav-logo">MetabolicTruth</div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#truth">The Truth</a></li>
+            <li><a href="#priorities">Priorities</a></li>
+            <li><a href="#influencer">Influencers</a></li>
+            <li><a href="#action">Take Action</a></li>
+        </ul>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+    <div class="hero-content">
+        <div class="hero-badge reveal"><span class="dot"></span> Science-based awareness</div>
+        <h1 class="reveal reveal-delay-1">
+            Sugar Spikes Are <em>Signals</em>.<br>
+            <span class="gradient-text">Belly Fat Is the Disease Driver.</span>
+        </h1>
+        <p class="hero-sub reveal reveal-delay-2">
+            Influencers obsess over glucose spikes because they're visual, scary, and easy to monetize. The real threat to your health is visceral fat, chronic calorie surplus, and inactivity — not the occasional post-meal spike.
+        </p>
+        <div class="hero-stats reveal reveal-delay-3">
+            <div class="hero-stat">
+                <div class="number" data-target="80">0%</div>
+                <div class="label">of type 2 diabetes linked to visceral fat</div>
+            </div>
+            <div class="hero-stat">
+                <div class="number" data-target="3">0×</div>
+                <div class="label">heart risk from high belly fat</div>
+            </div>
+            <div class="hero-stat">
+                <div class="number" data-target="90">0%</div>
+                <div class="label">of spike content is misleading</div>
+            </div>
+        </div>
+    </div>
+    <div class="scroll-cue">
+        Scroll<div class="arrow"></div>
+    </div>
+</section>
+
+<!-- THE TRUTH -->
+<section id="truth">
+    <div class="container">
+        <div class="truth-statement reveal">
+            <div class="section-label"><span class="line"></span> The Core Truth</div>
+            <blockquote>
+                Spikes become dangerous <em>because</em> belly fat exists — not the other way around. Fixing belly fat automatically improves blood sugar control. Controlling spikes without addressing fat gives limited benefit.
+            </blockquote>
+        </div>
+
+        <!-- Impact Comparison Bars -->
+        <div class="comparison-bar reveal">
+            <h3 style="font-size: 1rem; font-weight: 600; margin-bottom: 1.5rem; color: var(--text-secondary);">Impact on Long-Term Metabolic Disease Risk</h3>
+            <div class="bar-row">
+                <div class="bar-label">Visceral Belly Fat</div>
+                <div class="bar-track"><div class="bar-fill high" data-width="92">92%</div></div>
+            </div>
+            <div class="bar-row">
+                <div class="bar-label">Chronic Calorie Surplus</div>
+                <div class="bar-track"><div class="bar-fill high" data-width="78">78%</div></div>
+            </div>
+            <div class="bar-row">
+                <div class="bar-label">Physical Inactivity</div>
+                <div class="bar-track"><div class="bar-fill medium" data-width="65">65%</div></div>
+            </div>
+            <div class="bar-row">
+                <div class="bar-label">Poor Sleep Quality</div>
+                <div class="bar-track"><div class="bar-fill medium" data-width="48">48%</div></div>
+            </div>
+            <div class="bar-row">
+                <div class="bar-label">Occasional Sugar Spikes</div>
+                <div class="bar-track"><div class="bar-fill low" data-width="12">12%</div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PRIORITY ORDER -->
+<section id="priorities">
+    <div class="container">
+        <div class="section-label reveal" style="color: var(--accent-amber);"><span class="line" style="background: var(--accent-amber);"></span> What Actually Matters</div>
+        <h2 class="section-title reveal">The Real Priority Order</h2>
+        <p class="section-desc reveal">Based on decades of metabolic research, here's what truly drives long-term health risk — ranked by impact.</p>
+
+        <div class="priority-grid">
+            <div class="priority-card danger reveal reveal-delay-1">
+                <div class="priority-number">#1</div>
+                <h3>High Belly Fat &amp; BMI</h3>
+                <p>Visceral fat around the abdomen is <strong>metabolically active</strong>. It silently worsens metabolism even when fasting sugar appears normal.</p>
+                <ul>
+                    <li>Drives insulin resistance</li>
+                    <li>Causes chronic low-grade inflammation</li>
+                    <li>Increases risk of diabetes, heart disease, fatty liver</li>
+                    <li>If belly fat is high, future sugar problems are very likely</li>
+                </ul>
+            </div>
+            <div class="priority-card warning reveal reveal-delay-2">
+                <div class="priority-number">#2</div>
+                <h3>Chronic Caloric Surplus</h3>
+                <p>One sugary meal doesn't cause disease. <strong>Months and years of surplus do.</strong></p>
+                <ul>
+                    <li>Leads to progressive fat gain</li>
+                    <li>Builds insulin resistance over time</li>
+                    <li>Gradually raises fasting glucose and HbA1c</li>
+                    <li>The real damage is cumulative, not acute</li>
+                </ul>
+            </div>
+            <div class="priority-card info reveal reveal-delay-3">
+                <div class="priority-number">#3</div>
+                <h3>Blood Sugar Spikes</h3>
+                <p>For metabolically healthy people, occasional spikes are <strong>normal and reversible</strong>. The body handles them well.</p>
+                <ul>
+                    <li>Only problematic when frequent and daily</li>
+                    <li>Dangerous when combined with belly fat + inactivity</li>
+                    <li>Healthy bodies manage post-meal spikes efficiently</li>
+                    <li>Spikes are signals, not the root cause</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- VERSUS -->
+<section id="versus">
+    <div class="container">
+        <div class="section-label reveal"><span class="line"></span> The Contrast</div>
+        <h2 class="section-title reveal">What You're Told vs. What's True</h2>
+        <p class="section-desc reveal">Social media simplifies complex metabolic science into scary graphics. Here's the full picture.</p>
+
+        <div class="versus-layout reveal">
+            <div class="versus-box bad">
+                <h3>❌ What Influencers Say</h3>
+                <ul>
+                    <li>"This food spiked my glucose — it's toxic!"</li>
+                    <li>"You must eat foods in the right order"</li>
+                    <li>"Wear a CGM to track every meal"</li>
+                    <li>"All carbs are the enemy"</li>
+                    <li>"If your graph spikes, you're harming yourself"</li>
+                    <li>"Buy my glucose-stabilizing program"</li>
+                </ul>
+            </div>
+            <div class="versus-divider">VS</div>
+            <div class="versus-box good">
+                <h3>✅ What Science Shows</h3>
+                <ul>
+                    <li>Post-meal glucose rises are normal physiology</li>
+                    <li>Meal order has marginal effect vs. overall diet quality</li>
+                    <li>CGMs were designed for diabetics, not healthy people</li>
+                    <li>Whole carbs with fiber are protective, not harmful</li>
+                    <li>Body fat distribution matters far more than any one spike</li>
+                    <li>No supplement replaces reducing visceral fat</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- INFLUENCER SECTION -->
+<section id="influencer">
+    <div class="container">
+        <div class="section-label reveal"><span class="line"></span> Why Influencers Do It</div>
+        <h2 class="section-title reveal">The Real Reasons Behind Spike Content</h2>
+        <p class="section-desc reveal">Understanding why this content exists helps you filter signal from noise.</p>
+
+        <div class="influencer-layout">
+            <div class="influencer-image reveal">
+                <img src="influencer.png" alt="Influencer showing glucose monitor on phone">
+                <div class="overlay"></div>
+                <div class="badge-overlay">Misleading Content</div>
+            </div>
+            <div class="reason-list">
+                <div class="reason-item reveal reveal-delay-1">
+                    <div class="num">Reason 01</div>
+                    <h4>Fear Creates Engagement</h4>
+                    <p>A spiking glucose graph looks alarming. Flat lines are boring. Fear drives clicks, shares, and follows faster than nuance ever will.</p>
+                </div>
+                <div class="reason-item reveal reveal-delay-1">
+                    <div class="num">Reason 02</div>
+                    <h4>Complex Science → Simple Story</h4>
+                    <p>Metabolic health involves body fat, muscle mass, genetics, sleep, and more. A glucose spike happens in minutes and needs no explanation — the perfect "proxy" for health content.</p>
+                </div>
+                <div class="reason-item reveal reveal-delay-2">
+                    <div class="num">Reason 03</div>
+                    <h4>CGMs Made It Trendy</h4>
+                    <p>Continuous Glucose Monitors meant for diabetics now produce "scientific-looking" screenshots. Numbers feel authoritative, even when they show normal physiology.</p>
+                </div>
+                <div class="reason-item reveal reveal-delay-2">
+                    <div class="num">Reason 04</div>
+                    <h4>Products & Programs Follow Fear</h4>
+                    <p>First create fear, then sell solutions: supplements, courses, coaching, and "glucose-stabilizing" meal plans. Spikes are a marketing hook, not a medical insight.</p>
+                </div>
+                <div class="reason-item reveal reveal-delay-3">
+                    <div class="num">Reason 05</div>
+                    <h4>Acute ≠ Chronic Risk</h4>
+                    <p>The biggest flaw: confusing a short-term rise after eating (normal) with persistent elevation of fasting glucose and HbA1c (the actual disease). They are not the same.</p>
+                </div>
+                <div class="reason-item reveal reveal-delay-3">
+                    <div class="num">Reason 06</div>
+                    <h4>One Body ≠ Every Body</h4>
+                    <p>Glucose response varies by age, muscle mass, sleep, stress, gut microbiome, and belly fat. One person's spike does not predict yours. But social media rewards certainty over variability.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTEXT SECTION -->
+<section id="context">
+    <div class="container">
+        <div class="section-label reveal"><span class="line"></span> When Spikes Actually Matter</div>
+        <h2 class="section-title reveal">Context Is Everything</h2>
+        <p class="section-desc reveal">Blood sugar spikes aren't always harmless. Here's when they become a real concern.</p>
+
+        <div class="context-grid">
+            <div class="context-card reveal">
+                <div class="icon">📅</div>
+                <h4>Frequent &amp; Daily Spikes</h4>
+                <p>An occasional spike after a celebration meal is fine. But if <strong>every meal</strong> sends glucose soaring, your metabolic system is under chronic stress.</p>
+            </div>
+            <div class="context-card reveal reveal-delay-1">
+                <div class="icon">🫄</div>
+                <h4>Combined with Belly Fat</h4>
+                <p>The same spike causes <strong>more insulin release</strong> in someone with visceral fat. Over time, this accelerates insulin resistance — a vicious cycle.</p>
+            </div>
+            <div class="context-card reveal reveal-delay-2">
+                <div class="icon">🛋️</div>
+                <h4>Paired with Inactivity</h4>
+                <p>Without movement, muscles don't absorb glucose efficiently. Sedentary people process post-meal glucose far more slowly than active ones.</p>
+            </div>
+            <div class="context-card reveal reveal-delay-3">
+                <div class="icon">🔄</div>
+                <h4>Crash → Hunger Cycles</h4>
+                <p>Sharp spikes followed by crashes trigger <strong>increased hunger and overeating</strong>, creating a feedback loop that promotes fat storage.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ACTION SECTION -->
+<section id="action">
+    <div class="container">
+        <div class="section-label reveal"><span class="line"></span> Practical Steps</div>
+        <h2 class="section-title reveal">What You Should Actually Focus On</h2>
+        <p class="section-desc reveal">Forget the noise. These are the evidence-based priorities, in order of impact.</p>
+
+        <div class="action-steps">
+            <div class="action-step reveal">
+                <div class="step-line">
+                    <div class="step-num">1</div>
+                    <div class="connector"></div>
+                </div>
+                <div class="step-content">
+                    <h4>Reduce Waist Circumference</h4>
+                    <p>This is the single most impactful thing you can do. Visceral fat is the root driver of insulin resistance, inflammation, and metabolic disease. Even a small reduction makes a measurable difference.</p>
+                    <div class="metric">📏 Target: &lt; 90cm (≈35") for men&nbsp;&nbsp;|&nbsp;&nbsp;&lt; 80cm (≈31.5") for women</div>
+                </div>
+            </div>
+            <div class="action-step reveal reveal-delay-1">
+                <div class="step-line">
+                    <div class="step-num">2</div>
+                    <div class="connector"></div>
+                </div>
+                <div class="step-content">
+                    <h4>Avoid Long-Term Calorie Surplus</h4>
+                    <p>You don't need to count every calorie. But being in a consistent surplus over months and years is what creates the metabolic conditions for disease. Eat mindfully, not obsessively.</p>
+                </div>
+            </div>
+            <div class="action-step reveal reveal-delay-2">
+                <div class="step-line">
+                    <div class="step-num">3</div>
+                    <div class="connector"></div>
+                </div>
+                <div class="step-content">
+                    <h4>Build Muscle &amp; Stay Active</h4>
+                    <p>Muscle is a glucose sink — it absorbs blood sugar efficiently. Strength training and daily movement are powerful tools for metabolic health, far more effective than avoiding carbs.</p>
+                </div>
+            </div>
+            <div class="action-step reveal reveal-delay-3">
+                <div class="step-line">
+                    <div class="step-num">4</div>
+                    <div class="connector"></div>
+                </div>
+                <div class="step-content">
+                    <h4>Don't Obsess Over Occasional Spikes</h4>
+                    <p>Enjoy your meals. A post-meal rise is normal physiology. Just avoid constant refined carbs on an empty stomach. Focus on overall dietary patterns, not individual meals.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- REFRAME SECTION -->
+<section id="reframe">
+    <div class="container">
+        <div class="section-label reveal"><span class="line"></span> Reframe Your Thinking</div>
+        <h2 class="section-title reveal">Stop Asking the Wrong Questions</h2>
+        <p class="section-desc reveal">A healthier way to interpret glucose content and make real decisions.</p>
+
+        <div class="reframe-grid reveal">
+            <div class="reframe-col stop">
+                <h3>Stop Asking</h3>
+                <div class="reframe-item">"Does this food spike my sugar?"</div>
+                <div class="reframe-item">"Should I avoid rice and bread?"</div>
+                <div class="reframe-item">"Is fruit dangerous?"</div>
+                <div class="reframe-item">"Do I need a CGM?"</div>
+            </div>
+            <div class="reframe-col start">
+                <h3>Start Asking</h3>
+                <div class="reframe-item">"Am I metabolically healthy overall?"</div>
+                <div class="reframe-item">"Is my waist measurement reducing?"</div>
+                <div class="reframe-item">"Am I active and building strength?"</div>
+                <div class="reframe-item">"Are my long-term markers normal?"</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- BOTTOM LINE -->
+<section id="bottomline">
+    <div class="bottomline-content">
+        <div class="section-label reveal"><span class="line"></span> The Bottom Line</div>
+        <h2 class="final-statement reveal">
+            Influencers focus on sugar spikes because they are visual, scary, and easy to monetize —<br>
+            <span class="highlight">not because they are the most important factor for your health.</span>
+        </h2>
+        <p class="section-desc reveal" style="margin: 1.5rem auto 0; text-align: center; max-width: 550px;">
+            If you had to choose: <strong>high belly fat is far more harmful than occasional sugar spikes</strong>. Fixing belly fat automatically improves blood sugar control.
+        </p>
+
+        <div class="final-cards reveal">
+            <div class="final-card">
+                <div class="emoji">🎯</div>
+                <p><strong>Spikes</strong> are signals</p>
+            </div>
+            <div class="final-card">
+                <div class="emoji">⚠️</div>
+                <p><strong>Belly fat</strong> is the disease driver</p>
+            </div>
+            <div class="final-card">
+                <div class="emoji">💪</div>
+                <p><strong>Activity &amp; muscle</strong> are the solution</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-text">
+        <strong>This page is for awareness only.</strong> It is not medical advice. Consult your healthcare provider for personal health decisions. Built with evidence-based metabolic research.
+    </div>
+    <div class="disclaimer">
+        © 2026 MetabolicTruth — Cutting through the noise with science.
+    </div>
+</footer>
+
+<script>
+    // ========== Navbar scroll effect ==========
+    const nav = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+        nav.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // ========== Mobile menu ==========
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => {
+        navLinks.classList.toggle('open');
+    });
+    navLinks.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    // ========== Scroll reveal ==========
+    const reveals = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(el => revealObserver.observe(el));
+
+    // ========== Animated counters ==========
+    const counterEls = document.querySelectorAll('.hero-stat .number');
+    let countersDone = false;
+    const counterObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting && !countersDone) {
+                countersDone = true;
+                counterEls.forEach(el => {
+                    const target = parseInt(el.dataset.target);
+                    const suffix = el.textContent.replace(/[0-9]/g, '');
+                    let current = 0;
+                    const step = Math.max(1, Math.floor(target / 40));
+                    const interval = setInterval(() => {
+                        current += step;
+                        if (current >= target) {
+                            current = target;
+                            clearInterval(interval);
+                        }
+                        el.textContent = current + suffix;
+                    }, 30);
+                });
+            }
+        });
+    }, { threshold: 0.5 });
+    counterEls.forEach(el => counterObserver.observe(el));
+
+    // ========== Animated bars ==========
+    const bars = document.querySelectorAll('.bar-fill');
+    const barObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const fill = entry.target;
+                const width = fill.dataset.width;
+                setTimeout(() => {
+                    fill.style.width = width + '%';
+                }, 200);
+                barObserver.unobserve(fill);
+            }
+        });
+    }, { threshold: 0.3 });
+    bars.forEach(bar => barObserver.observe(bar));
+
+    // ========== Smooth scroll for nav links ==========
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', e => {
+            e.preventDefault();
+            const target = document.querySelector(a.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
